@@ -27,7 +27,7 @@
     <meta name="twitter:description" content="翻閱 Victoria 的十本旅行手冊，從航班、住宿到每日路線與花費。" />
     <meta name="twitter:image" content="https://victoriac1122.github.io/travel-sites-collection/og-card.png" />
 
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=20261219b" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" media="print" onload="this.media='all'"
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&amp;family=Manrope:wght@500;600&amp;family=Noto+Serif+TC:wght@500&amp;display=swap" />
@@ -119,6 +119,7 @@
     <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
       <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 3 5 3 1.5 3.5V19c4-.5 7-.3 10.5 2 3.5-2.3 6.5-2.5 10.5-2V3.5C19 3 15 3 12 6v15"/><path d="M5 8c1.5 0 2.7.3 4 1m-4 3c1.5 0 2.7.3 4 1m6-4c1.3-.7 2.5-1 4-1m-4 5c1.3-.7 2.5-1 4-1"/></symbol>
       <symbol id="ribbon" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.8L5 21V4a1 1 0 0 1 1-1Z"/></symbol>
+      <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
       <symbol id="sort" viewBox="0 0 24 24"><path d="M6 20V4m-4 4 4-4 4 4m8-4v16m-4-4 4 4 4-4"/></symbol>
       <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
       <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
@@ -158,7 +159,10 @@
       <main id="main-content" tabindex="-1">
         <section class="collection-section wrap" id="collection" aria-labelledby="collection-title" tabindex="-1">
           <div class="section-heading">
-            <h2 id="collection-title">旅程目錄</h2>
+            <div class="shelf-title">
+              <h2 id="collection-title">旅程目錄</h2>
+              <span class="guide-count" hidden></span>
+            </div>
             <div class="filters" role="group" aria-label="依地區篩選" hidden>
               <button type="button" data-region="all" data-en="All" aria-pressed="true">全部</button>
               <button type="button" data-region="asia" data-en="Asia" aria-pressed="false">亞洲</button>
@@ -178,7 +182,9 @@
           </div>
           <p class="storage-note" hidden data-en="Storage is unavailable. Changes to saved guides will only last until you reload this page.">瀏覽器無法儲存收藏，重新載入後這次的變更會消失。</p>
           <p class="empty" hidden>
-            <span data-en="Select the bookmark on any cover to save a guide on this device.">還沒有收藏的手冊。點選封面上的書籤，就能將手冊留在這台裝置。</span>
+            <svg aria-hidden="true"><use href="#ribbon"/></svg>
+            <strong data-en="No saved guides yet">還沒有收藏的手冊</strong>
+            <span data-en="Tap the bookmark on a cover to save the guide on this device.">輕點封面上的書籤，就能將手冊留在這台裝置。</span>
             <button type="button" data-en="Browse all guides">瀏覽所有手冊</button>
           </p>
           <ol class="collection-grid" role="list">
@@ -196,9 +202,9 @@
                   <h3 id="tokyo-winter-title" data-en="Tokyo in Winter">東京冬日之旅</h3>
                   <p class="site-description" data-en="Six days, staying in Ueno and Shinjuku. One day driving out to Mt Fuji, one in kimono at Asakusa. Actual spending is tallied at the end.">六天，住上野和新宿。其中一天租車去富士山，一天在淺草穿和服拍照。最後有實際花費的統計。</p>
                   <div class="tag-row"><span class="tag" data-en="Asakusa">淺草</span><span class="tag" data-en="Mt Fuji">富士山</span><span class="tag" data-en="Shibuya">澀谷</span><span class="tag" data-en="Ginza">銀座</span></div>
-                  <p class="site-meta-line" data-en="Handbook in Chinese only">手冊語言：中文</p>
                 </div>
                 <div class="site-footer-row">
+                  <p class="site-meta-line"><svg aria-hidden="true"><use href="#globe"/></svg><span class="sr-only" data-en="Guide languages: ">手冊語言：</span><span data-en="Chinese">中文</span></p>
                   <a class="site-link" href="https://victoriac1122.github.io/tokyohot/" target="_blank" rel="noopener noreferrer" aria-labelledby="tokyo-winter-action tokyo-winter-title new-tab">
                     <span id="tokyo-winter-action" data-en="Open guide">打開手冊</span><svg aria-hidden="true"><use href="#external"/></svg>
                   </a>
@@ -219,9 +225,9 @@
                   <h3 id="usa-title" data-en="US Southwest Road Trip">美西公路之旅</h3>
                   <p class="site-description" data-en="Starting in Phoenix: Las Vegas, the Grand Canyon, Page, Sedona, Palm Springs, then Yosemite. Flights, hotels and tickets are all listed, and the costs are actual figures.">從鳳凰城出發，走拉斯維加斯、大峽谷、Page、Sedona、棕櫚泉，最後到優勝美地。航班、飯店和票券都列在裡面，花費是實際數字。</p>
                   <div class="tag-row"><span class="tag" data-en="Phoenix">鳳凰城</span><span class="tag" data-en="Las Vegas">拉斯維加斯</span><span class="tag" data-en="Grand Canyon">大峽谷</span><span class="tag" data-en="Yosemite">優勝美地</span></div>
-                  <p class="site-meta-line" data-en="Handbook in Chinese and English">手冊語言：中文、English</p>
                 </div>
                 <div class="site-footer-row">
+                  <p class="site-meta-line"><svg aria-hidden="true"><use href="#globe"/></svg><span class="sr-only" data-en="Guide languages: ">手冊語言：</span><span data-en="Chinese · English">中文 · English</span></p>
                   <a class="site-link" href="https://victoriac1122.github.io/USA/" target="_blank" rel="noopener noreferrer" aria-labelledby="usa-action usa-title new-tab">
                     <span id="usa-action" data-en="Open guide">打開手冊</span><svg aria-hidden="true"><use href="#external"/></svg>
                   </a>
@@ -242,9 +248,9 @@
                   <h3 id="tohoku-title" data-en="Tohoku in Winter">日本東北雪國行</h3>
                   <p class="site-description" data-en="Eight days of winter driving. From Sendai to Ginzan Onsen and the Zao ice trees, then the shinkansen to Aomori for a second car, Hakkoda and Sukayu Onsen.">八天，冬天自駕。在仙台租車去銀山溫泉和藏王看樹冰，再搭新幹線到青森換一台車，上八甲田、住酸湯溫泉。</p>
                   <div class="tag-row"><span class="tag" data-en="Sendai">仙台</span><span class="tag" data-en="Ginzan Onsen">銀山溫泉</span><span class="tag" data-en="Zao">藏王</span><span class="tag" data-en="Aomori">青森</span></div>
-                  <p class="site-meta-line" data-en="Handbook in Chinese, English and Japanese">手冊語言：中文、English、日本語</p>
                 </div>
                 <div class="site-footer-row">
+                  <p class="site-meta-line"><svg aria-hidden="true"><use href="#globe"/></svg><span class="sr-only" data-en="Guide languages: ">手冊語言：</span><span data-en="Chinese · English · Japanese">中文 · English · 日本語</span></p>
                   <a class="site-link" href="https://victoriac1122.github.io/sendai-aomori-travel/" target="_blank" rel="noopener noreferrer" aria-labelledby="tohoku-action tohoku-title new-tab">
                     <span id="tohoku-action" data-en="Open guide">打開手冊</span><svg aria-hidden="true"><use href="#external"/></svg>
                   </a>
@@ -265,9 +271,9 @@
                   <h3 id="tokyo-shopping-title" data-en="Victoria &amp; Aiden’s Tokyo Shopping Trip">Victoria &amp; Aiden 東京爆買之旅</h3>
                   <p class="site-description" data-en="Seven days, mostly shopping: Shinjuku, Shibuya, Omotesando, Ginza and Daikanyama, with a trip to Kamakura and the Kisarazu and Shisui outlets on the last two days. Includes a per-person budget.">七天，主要在買東西：新宿、澀谷、表參道、銀座、代官山，中間去一趟鎌倉，最後兩天是木更津和酒酒井 Outlet。裡面有每人的預算。</p>
                   <div class="tag-row"><span class="tag" data-en="Shinjuku">新宿</span><span class="tag" data-en="Ginza">銀座</span><span class="tag" data-en="Kamakura">鎌倉</span><span class="tag" data-en="Outlets">Outlet</span></div>
-                  <p class="site-meta-line" data-en="Handbook in Chinese, English and Japanese">手冊語言：中文、English、日本語</p>
                 </div>
                 <div class="site-footer-row">
+                  <p class="site-meta-line"><svg aria-hidden="true"><use href="#globe"/></svg><span class="sr-only" data-en="Guide languages: ">手冊語言：</span><span data-en="Chinese · English · Japanese">中文 · English · 日本語</span></p>
                   <a class="site-link" href="https://victoriac1122.github.io/victoria-aiden-tokyo-trip/" target="_blank" rel="noopener noreferrer" aria-labelledby="tokyo-shopping-action tokyo-shopping-title new-tab">
                     <span id="tokyo-shopping-action" data-en="Open guide">打開手冊</span><svg aria-hidden="true"><use href="#external"/></svg>
                   </a>
@@ -288,9 +294,9 @@
                   <h3 id="seoul-title" data-en="Six Days in Seoul">首爾散步</h3>
                   <p class="site-description" data-en="Six days around Hongdae, Bukchon, Anguk and Gyeongbokgung. The hanbok shoot has its own page, and there is a subway map and a budget you can switch between NT dollars and won.">六天，弘大、北村、安國、景福宮。韓服拍攝的資訊單獨放一頁，另外有地鐵圖，預算可以切換台幣和韓元。</p>
                   <div class="tag-row"><span class="tag" data-en="Hongdae">弘大</span><span class="tag" data-en="Bukchon">北村</span><span class="tag" data-en="Gyeongbokgung">景福宮</span><span class="tag" data-en="Hanbok">韓服</span></div>
-                  <p class="site-meta-line" data-en="Handbook in Chinese, English and Korean">手冊語言：中文、English、한국어</p>
                 </div>
                 <div class="site-footer-row">
+                  <p class="site-meta-line"><svg aria-hidden="true"><use href="#globe"/></svg><span class="sr-only" data-en="Guide languages: ">手冊語言：</span><span data-en="Chinese · English · Korean">中文 · English · 한국어</span></p>
                   <a class="site-link" href="https://victoriac1122.github.io/seoul-travel-2026/" target="_blank" rel="noopener noreferrer" aria-labelledby="seoul-action seoul-title new-tab">
                     <span id="seoul-action" data-en="Open guide">打開手冊</span><svg aria-hidden="true"><use href="#external"/></svg>
                   </a>
@@ -311,9 +317,9 @@
                   <h3 id="australia-title" data-en="Melbourne to Sydney">墨爾本到雪梨</h3>
                   <p class="site-description" data-en="Three nights in Melbourne, with a rental car for the Great Ocean Road and the Phillip Island penguins, then a flight to Sydney for two nights around Darling Harbour and Circular Quay.">墨爾本住三晚，租車去大洋路，到菲利普島看企鵝，再飛雪梨住兩晚，待在達令港和環形碼頭一帶。</p>
                   <div class="tag-row"><span class="tag" data-en="Melbourne">墨爾本</span><span class="tag" data-en="Great Ocean Road">大洋路</span><span class="tag" data-en="Phillip Island">菲利普島</span><span class="tag" data-en="Sydney">雪梨</span></div>
-                  <p class="site-meta-line" data-en="Handbook in Chinese and English">手冊語言：中文、English</p>
                 </div>
                 <div class="site-footer-row">
+                  <p class="site-meta-line"><svg aria-hidden="true"><use href="#globe"/></svg><span class="sr-only" data-en="Guide languages: ">手冊語言：</span><span data-en="Chinese · English">中文 · English</span></p>
                   <a class="site-link" href="https://victoriac1122.github.io/australia-travel-2026/" target="_blank" rel="noopener noreferrer" aria-labelledby="australia-action australia-title new-tab">
                     <span id="australia-action" data-en="Open guide">打開手冊</span><svg aria-hidden="true"><use href="#external"/></svg>
                   </a>
@@ -334,9 +340,9 @@
                   <h3 id="bali-java-title" data-en="Bali × Java">峇里島 × 爪哇</h3>
                   <p class="site-description" data-en="Starts in Seminyak, Bali, then on to Java for Ijen, the Tumpak Sewu waterfall and Bromo, ending in Yogyakarta via Malang. Pick the day you are on and the handbook shows the wake-up and meeting times.">從峇里島水明漾開始，接著到爪哇看伊真火山、Tumpak Sewu 瀑布和婆羅摩火山，經瑪琅到日惹結束。手冊可以選今天是第幾天，直接看起床和集合時間。</p>
                   <div class="tag-row"><span class="tag" data-en="Seminyak">水明漾</span><span class="tag" data-en="Ijen">伊真火山</span><span class="tag" data-en="Bromo">婆羅摩火山</span><span class="tag" data-en="Yogyakarta">日惹</span></div>
-                  <p class="site-meta-line" data-en="Handbook in Chinese, English and Indonesian">手冊語言：中文、English、Bahasa Indonesia</p>
                 </div>
                 <div class="site-footer-row">
+                  <p class="site-meta-line"><svg aria-hidden="true"><use href="#globe"/></svg><span class="sr-only" data-en="Guide languages: ">手冊語言：</span><span data-en="Chinese · English · Indonesian">中文 · English · Bahasa Indonesia</span></p>
                   <a class="site-link" href="https://victoriac1122.github.io/bali-java-travel-2026/" target="_blank" rel="noopener noreferrer" aria-labelledby="bali-java-action bali-java-title new-tab">
                     <span id="bali-java-action" data-en="Open guide">打開手冊</span><svg aria-hidden="true"><use href="#external"/></svg>
                   </a>
@@ -357,9 +363,9 @@
                   <h3 id="uk-title" data-en="Manchester AIB &amp; Europe">曼徹斯特 AIB 與德英法之旅</h3>
                   <p class="site-description" data-en="To Manchester for AIB 2026, with two presentations. Half a day in Frankfurt on the layover out, then a train to London after the conference and the Eurostar on to Paris.">去曼徹斯特參加 AIB 2026，有兩場發表。去程在法蘭克福轉機，進市區半天；會議結束後搭火車到倫敦，再坐歐洲之星去巴黎。</p>
                   <div class="tag-row"><span class="tag" data-en="Frankfurt">法蘭克福</span><span class="tag" data-en="Manchester">曼徹斯特</span><span class="tag" data-en="London">倫敦</span><span class="tag" data-en="Paris">巴黎</span></div>
-                  <p class="site-meta-line" data-en="Handbook in Chinese and English">手冊語言：中文、English</p>
                 </div>
                 <div class="site-footer-row">
+                  <p class="site-meta-line"><svg aria-hidden="true"><use href="#globe"/></svg><span class="sr-only" data-en="Guide languages: ">手冊語言：</span><span data-en="Chinese · English">中文 · English</span></p>
                   <a class="site-link" href="https://victoriac1122.github.io/uk-aib-2026-travel/" target="_blank" rel="noopener noreferrer" aria-labelledby="uk-action uk-title new-tab">
                     <span id="uk-action" data-en="Open guide">打開手冊</span><svg aria-hidden="true"><use href="#external"/></svg>
                   </a>
@@ -380,9 +386,9 @@
                   <h3 id="iberia-title" data-en="Portugal &amp; Spain">葡萄牙・西班牙</h3>
                   <p class="site-description" data-en="Two separate trips. Portugal in early November: Lisbon, Belém, Sintra, then the train to Porto. Barcelona from late November into December. The handbook has flights, daily plans, train tickets and entry tickets.">分兩段去。11 月初在葡萄牙：里斯本、貝倫、辛特拉，再搭火車到波多。11 月底到 12 月初在巴塞隆納。手冊裡有航班、每日行程、車票和門票。</p>
                   <div class="tag-row"><span class="tag" data-en="Lisbon">里斯本</span><span class="tag" data-en="Sintra">辛特拉</span><span class="tag" data-en="Porto">波多</span><span class="tag" data-en="Barcelona">巴塞隆納</span></div>
-                  <p class="site-meta-line" data-en="Handbook in Chinese, English, Spanish and Portuguese">手冊語言：中文、English、Español、Português</p>
                 </div>
                 <div class="site-footer-row">
+                  <p class="site-meta-line"><svg aria-hidden="true"><use href="#globe"/></svg><span class="sr-only" data-en="Guide languages: ">手冊語言：</span><span data-en="Chinese · English · Spanish · Portuguese">中文 · English · Español · Português</span></p>
                   <a class="site-link" href="https://victoriac1122.github.io/iberia-travel-2026/victoria.html?lang=zh-TW" target="_blank" rel="noopener noreferrer" aria-labelledby="iberia-action iberia-title new-tab">
                     <span id="iberia-action" data-en="Open guide">打開手冊</span><svg aria-hidden="true"><use href="#external"/></svg>
                   </a>
@@ -403,9 +409,9 @@
                   <h3 id="us-east-title" data-en="Sonic’s East Coast Trip">Sonic 美東行</h3>
                   <p class="site-description" data-en="Sonic&#x27;s first trip to the US. Philadelphia first, a week in New York by train, two rest days back in Philadelphia, then Washington, D.C., flying home from Dulles. The handbook has daily plans and the tickets to book ahead.">Sonic 第一次來美國。先住費城，搭火車去紐約七天，回費城休息兩天，最後去華盛頓，從杜勒斯機場飛回台灣。手冊裡有每日行程和要先訂的票。</p>
                   <div class="tag-row"><span class="tag" data-en="Philadelphia">費城</span><span class="tag" data-en="New York">紐約</span><span class="tag" data-en="Washington, D.C.">華盛頓</span><span class="tag" data-en="Statue of Liberty">自由女神</span></div>
-                  <p class="site-meta-line" data-en="Handbook in Chinese and English">手冊語言：中文、English</p>
                 </div>
                 <div class="site-footer-row">
+                  <p class="site-meta-line"><svg aria-hidden="true"><use href="#globe"/></svg><span class="sr-only" data-en="Guide languages: ">手冊語言：</span><span data-en="Chinese · English">中文 · English</span></p>
                   <a class="site-link" href="https://victoriac1122.github.io/us-east-coast-2027/" target="_blank" rel="noopener noreferrer" aria-labelledby="us-east-action us-east-title new-tab">
                     <span id="us-east-action" data-en="Open guide">打開手冊</span><svg aria-hidden="true"><use href="#external"/></svg>
                   </a>
@@ -424,6 +430,6 @@
 
     <p class="sr-only" id="status" role="status"></p>
     <span id="new-tab" hidden data-en="Opens in a new tab">另開分頁</span>
-    <script src="./script.js" defer></script>
+    <script src="./script.js?v=20261219b" defer></script>
   </body>
 </html>

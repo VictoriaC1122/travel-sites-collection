@@ -1,4 +1,7 @@
 (() => {
+  const section = document.querySelector("#collection");
+  const toolbar = section.querySelector(".section-heading");
+  const guideCount = toolbar.querySelector(".guide-count");
   const grid = document.querySelector(".collection-grid");
   const items = [...grid.children];
   const languages = document.querySelectorAll("[data-language]");
@@ -54,6 +57,7 @@
     button.hidden = false;
     button.setAttribute("aria-pressed", bookmarks.has(heading.id));
     button.setAttribute("aria-label", localize("收藏", "Save ") + heading.textContent);
+    button.title = bookmarks.has(heading.id) ? localize("取消收藏", "Remove from saved") : localize("加入收藏", "Save guide");
   }
 
   function filterGuides(announce = true) {
@@ -71,6 +75,8 @@
     saved.setAttribute("aria-pressed", onlySaved);
     saved.setAttribute("aria-label", localize("我的收藏，" + totalSaved + " 本", "Saved guides, " + totalSaved));
     title.textContent = onlySaved ? localize("我的收藏", "Saved guides") : localize("旅程目錄", "Travel guides");
+    guideCount.hidden = count === 0;
+    guideCount.textContent = localize(count + " 本", "(" + count + ")");
     filters.hidden = onlySaved;
     returnButton.hidden = !onlySaved || count === 0;
     empty.hidden = count > 0;
@@ -108,9 +114,16 @@
     status.textContent = localize("已切換為繁體中文", "Language changed to English");
   }));
 
+  // Keep the active control focused, but show the first matching cover after a change.
+  function revealResults() {
+    if (section.getBoundingClientRect().top < -1) section.scrollIntoView({ block: "start" });
+  }
+
   regions.forEach(button => button.addEventListener("click", () => {
+    if (region === button.dataset.region) return;
     region = button.dataset.region;
     filterGuides();
+    revealResults();
   }));
 
   sort.addEventListener("change", () => {
@@ -118,12 +131,12 @@
     const start = item => item.querySelector("time").dateTime;
     items.sort((a, b) => direction * start(a).localeCompare(start(b)));
     grid.append(...items);
+    revealResults();
   });
 
   function openShelf(showSaved) {
     onlySaved = showSaved;
     filterGuides();
-    const section = document.querySelector("#collection");
     section.focus({ preventScroll: true });
     section.scrollIntoView({ block: "start" });
   }
@@ -136,7 +149,13 @@
 
   returnButton.addEventListener("click", showAll);
   empty.querySelector("button").addEventListener("click", showAll);
-  document.querySelector(".hero-cta").addEventListener("click", showAll);
+  document.querySelector(".hero-cta").addEventListener("click", () => {
+    // Let the native anchor move focus and scroll just once.
+    if (!onlySaved && region === "all") return;
+    onlySaved = false;
+    region = "all";
+    filterGuides();
+  });
 
   items.forEach(item => {
     item.querySelector(".bookmark").addEventListener("click", () => {
@@ -159,6 +178,14 @@
     });
   });
 
+  // Enlarged text can wrap the controls. Never pin a bar that crowds out the guides.
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(() => {
+      const height = toolbar.offsetHeight;
+      toolbar.classList.toggle("can-stick", height <= 130);
+      section.style.setProperty("--bar-offset", (height + 12) + "px");
+    }).observe(toolbar);
+  }
   setLanguage(read(languageKey) === "en");
   document.querySelector(".tools").hidden = false;
 })();
