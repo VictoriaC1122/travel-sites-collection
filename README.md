@@ -20,17 +20,17 @@ https://victoriac1122.github.io/travel-sites-collection/
 
 ## 新增一本手冊
 
-1. 在 `index.html` 的 `<ol class="collection-grid">` 裡複製一個 `<li class="collection-item">`，改掉標題、說明、標籤、日期和連結。中文寫在 `data-zh` 和標籤內文，英文寫在 `data-en`。
+1. 在 `index.html` 的 `<ol class="collection-grid">` 裡複製一個 `<li class="collection-item">`，改掉標題、說明、標籤、日期和連結。中文寫在標籤內文，英文寫在 `data-en`。選取對應的 `data-area`，設定唯一的標題及連結 ID（收藏功能以標題 ID 辨識手冊），並在 `images/` 加入 2:1 封面。
 2. 同一個檔案上方的 JSON-LD 清單補一筆，`numberOfItems` 加一。
-3. 首頁文案和 `script.js` 的 `pageMetadata` 裡寫了「十本」，數量變了要一起改。
+3. 首頁 meta 和 JSON-LD 裡寫了「十本」，數量變了要一起改。
 4. `sitemap.xml` 的 `lastmod` 改成當天日期。
 
 ## 檔案
 
 - `index.html`：頁面內容與 meta
 - `styles.css`：樣式
-- `script.js`：中英文切換，選擇會記在 localStorage
+- `script.js`：中英文切換、依地區篩選、日期排序與收藏。語言及收藏存在這台裝置的 localStorage
 - `og-card.svg` / `og-card.png`：分享預覽圖。改了 SVG 要重新輸出成 1200×630 的 PNG
 - `favicon.svg`、`robots.txt`、`sitemap.xml`
 
-沒有建置步驟，推到 `main` 後 GitHub Pages 會直接發布。
+沒有建置步驟，推到 `codex/travel-sites-collection` 後 GitHub Pages 會直接發布。
