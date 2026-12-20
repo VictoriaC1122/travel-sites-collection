@@ -1,3 +1,24 @@
+/* Local Latin subsets keep CJK glyphs in the existing Traditional Chinese fonts. */
+@font-face {
+  font-family: "EB Garamond";
+  src: url("./fonts/eb-garamond/files/eb-garamond-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("./fonts/eb-garamond/files/eb-garamond-latin-wght-italic.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("./fonts/source-sans-3/files/source-sans-3-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
 :root {
   --paper: #fbfaf6;
   --ink: #213d3d;
@@ -7,8 +28,8 @@
   --rule: #dfdfd5;
   --copper: #905732;
   --serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
-  --display: "Cormorant Garamond", "Baskerville", Georgia, var(--serif);
-  --ui: "Manrope", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --display: "EB Garamond", Baskerville, Georgia, var(--serif);
+  --ui: "Source Sans 3", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   --pad: clamp(16px, 5vw, 76px);
   --gap: clamp(20px, 2vw, 32px);
 }
@@ -22,12 +43,15 @@ body {
   font: 400 1rem/1.65 var(--ui);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  font-variant-numeric: lining-nums tabular-nums;
+  font-kerning: normal;
   overflow-wrap: anywhere;
 }
 .wrap { width: min(1220px, 100% - 2 * var(--pad)); margin-inline: auto; }
 h1, h2, h3 { font: 500 1.5rem/1.45 var(--serif); text-wrap: balance; }
-:lang(en):is(h1, h2, h3) { font-family: var(--display); font-weight: 600; line-height: 1.14; }
+:lang(en):is(h1, h2, h3) { font-family: var(--display); font-weight: 470; line-height: 1.15; }
+.site-date, .eyebrow span, .guide-count, .saved-count, .site-footer {
+  font-variant-numeric: lining-nums tabular-nums;
+}
 svg {
   width: 1.2em;
   height: 1.2em;
@@ -79,9 +103,10 @@ a:active, button:active { opacity: .74; }
 .brand {
   min-width: 0;
   gap: 12px;
-  font: 600 1.72rem/1.1 var(--display);
-  letter-spacing: -.025em;
+  font: 500 1.7rem/1.16 var(--display);
+  letter-spacing: -.012em;
 }
+.brand em { font-weight: 450; }
 .brand svg { color: var(--green); width: 32px; height: 32px; stroke-width: 1.25; }
 .tools, .filters, .order, .hero-cta, .site-link, .site-footer {
   font-size: .875rem;
@@ -89,6 +114,11 @@ a:active, button:active { opacity: .74; }
   letter-spacing: .035em;
 }
 .tools { gap: 24px; }
+:lang(en):is(.saved, .filters, .order, .hero-cta, .site-link, .site-footer a) {
+  font-size: .95rem;
+  font-weight: 550;
+  letter-spacing: .018em;
+}
 .tools::before { content: ""; order: 1; height: 18px; border-left: 1px solid #cccfc7; }
 .lang-switcher { order: 2; gap: 2px; }
 .lang-switcher button { min-width: 44px; position: relative; color: var(--muted); }
@@ -151,8 +181,8 @@ h1 {
   letter-spacing: .025em;
   line-height: 1.3;
 }
-h1 em { font: italic 500 1.28em/1 var(--display); letter-spacing: -.03em; }
-h1:lang(en) { font-size: clamp(2rem, 4.05vw, 3.8rem); letter-spacing: -.015em; }
+h1 em { font: italic 450 1.23em/1 var(--display); letter-spacing: -.018em; }
+h1:lang(en) { font-size: clamp(2rem, 3.95vw, 3.7rem); letter-spacing: -.018em; }
 h1:lang(en) em { display: block; font-size: 1.03em; }
 .hero-lead {
   width: min(24em, 93%);
@@ -163,7 +193,7 @@ h1:lang(en) em { display: block; font-size: 1.03em; }
   text-wrap: pretty;
 }
 .hero-lead:lang(zh) { text-wrap: balance; }
-.hero-lead:lang(en) { letter-spacing: 0; line-height: 1.65; }
+.hero-lead:lang(en) { font-size: 1.125rem; letter-spacing: .005em; line-height: 1.5; text-wrap: balance; }
 .hero-cta {
   background: var(--green);
   color: white;
@@ -205,7 +235,7 @@ h1:lang(en) em { display: block; font-size: 1.03em; }
   .can-stick ~ * :is(a, button) { scroll-margin-top: var(--bar-offset); }
 }
 h2 { font-size: 1.75rem; letter-spacing: .045em; }
-h2:lang(en) { font-size: 2.05rem; letter-spacing: 0; }
+h2:lang(en) { font-size: 1.95rem; letter-spacing: -.01em; }
 .filters { gap: 4px; flex-wrap: wrap; }
 .filters button {
   position: relative;
@@ -225,6 +255,7 @@ h2:lang(en) { font-size: 2.05rem; letter-spacing: 0; }
 .filters [aria-pressed="true"]::before { background: var(--green); }
 .order { margin-left: auto; gap: 6px; position: relative; }
 .order select { appearance: none; padding: 0 20px 0 25px; font-size: .85rem; letter-spacing: .02em; }
+.order:lang(en) select { font-size: 1em; }
 .order::after {
   content: "";
   position: absolute;
@@ -240,7 +271,7 @@ h2:lang(en) { font-size: 2.05rem; letter-spacing: 0; }
 .empty { padding: clamp(48px, 10vh, 96px) 0; color: var(--muted); text-align: center; text-wrap: balance; }
 .empty > svg { width: 32px; height: 32px; stroke-width: 1.25; color: var(--copper); }
 .empty strong { display: block; margin: 8px 0; font: 500 1.4rem/1.5 var(--serif); color: var(--ink); }
-.empty:lang(en) strong { font: 600 1.75rem/1.3 var(--display); }
+.empty:lang(en) strong { font: 500 1.75rem/1.3 var(--display); }
 .empty span { font-size: .95rem; }
 .storage-note { margin: 0 0 20px; color: var(--copper); font-size: .9rem; }
 .return { margin-left: auto; color: var(--green); font-size: .875rem; }
@@ -296,6 +327,7 @@ h2:lang(en) { font-size: 2.05rem; letter-spacing: 0; }
 .bookmark[aria-pressed="true"] { color: white; }
 .bookmark[aria-pressed="true"]::before { background: var(--green); }
 .site-body {
+  container-type: inline-size;
   padding: 20px var(--inset) 16px;
   flex: 1;
   display: flex;
@@ -319,16 +351,32 @@ h2:lang(en) { font-size: 2.05rem; letter-spacing: 0; }
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   color: var(--muted);
-  font-weight: 500;
+  font-size: .885rem;
+  font-weight: 450;
   gap: 2px 7px;
   letter-spacing: .025em;
 }
 .site-date > span { grid-column: 2; }
 .site-date time { white-space: nowrap; }
-.site-topline > span { margin-left: auto; }
+.site-topline > span {
+  margin-left: auto;
+  font: italic 470 1.1rem/1.3 var(--display);
+  letter-spacing: .01em;
+  font-variant-numeric: lining-nums;
+}
+@container (max-width: 18rem) {
+  .site-topline { column-gap: 6px; }
+  .site-date { font-size: .825rem; column-gap: 5px; letter-spacing: .01em; }
+  .site-topline > span { font-size: 1rem; letter-spacing: 0; }
+}
 
-h3 { font-size: clamp(1.28rem, 1.65vw, 1.48rem); letter-spacing: .02em; margin: 10px 0; }
-h3:lang(en) { font-size: 1.75rem; letter-spacing: 0; }
+h3 {
+  font-family: "EB Garamond", var(--serif);
+  font-size: clamp(1.28rem, 1.65vw, 1.48rem);
+  letter-spacing: .02em;
+  margin: 10px 0;
+}
+h3:lang(en) { font-size: 1.7rem; letter-spacing: -.008em; }
 .site-description {
   color: var(--text);
   font-size: .95rem;
@@ -337,7 +385,8 @@ h3:lang(en) { font-size: 1.75rem; letter-spacing: 0; }
   letter-spacing: .018em;
   margin-bottom: 20px;
 }
-.site-description:lang(en) { line-height: 1.72; letter-spacing: 0; }
+.site-description:lang(en) { font-size: 1.065rem; line-height: 1.54; letter-spacing: .003em; }
+.tag-row:lang(en), .site-meta-line:lang(en) { font-size: .88rem; }
 .tag-row { margin-top: auto; font-size: .8rem; gap: 6px; }
 .tag { background: #f1f3ee; padding: 3px 8px; color: #405b51; border-radius: 4px; }
 .site-meta-line {
@@ -398,7 +447,7 @@ h3:lang(en) { font-size: 1.75rem; letter-spacing: 0; }
 @media (max-width: 700px) {
   .wrap { max-width: 540px; }
   .topbar { min-height: 64px; padding: 8px 0; flex-wrap: nowrap; }
-  .brand { font-size: clamp(1rem, 4.85vw, 1.32rem); gap: 6px; }
+  .brand { font-size: clamp(1rem, 4.6vw, 1.32rem); gap: 6px; }
   .brand svg { width: 25px; height: 25px; }
   .tools { gap: 0; margin-left: auto; }
   .tools::before, .saved > span { display: none; }
@@ -433,10 +482,12 @@ h3:lang(en) { font-size: 1.75rem; letter-spacing: 0; }
   h1:lang(en) { font-size: clamp(2rem, 8.6vw, 2.6rem); }
   h1:lang(en) em { font-size: 1.08em; }
   .hero-lead { font-size: .94rem; line-height: 1.78; width: 100%; }
+  .hero-lead:lang(en) { font-size: 1.04rem; }
   .hero-cta { margin-top: 16px; padding: 0 18px; min-height: 44px; }
   .collection-section { padding-top: 10px; }
   h2 { font-size: 1.42rem; }
-  h2:lang(en) { font-size: 1.74rem; }
+  h2:lang(en) { font-size: 1.62rem; }
+  .order:lang(en) select { font-size: .9rem; }
   .guide-count { font-size: .8rem; }
   .shelf-title { min-height: 44px; align-items: center; }
   .order select { font-size: .8rem; }
@@ -444,7 +495,7 @@ h3:lang(en) { font-size: 1.75rem; letter-spacing: 0; }
   .section-heading:has(.return:not([hidden])) .shelf-title { margin-right: auto; }
   .filters { gap: 2px; justify-content: space-between; font-size: .82rem; }
   .filters button { padding: 0 10px; }
-  .filters:lang(en) button { padding: 0 6px; font-size: .77rem; }
+  .filters:lang(en) button { padding: 0 5px; font-size: .875rem; }
   .collection-grid { grid-template-columns: 1fr; gap: 24px; }
   .site-body { padding-top: 16px; }
   .site-meta-line { text-wrap: balance; }
@@ -456,7 +507,7 @@ h3:lang(en) { font-size: 1.75rem; letter-spacing: 0; }
   .brand svg { display: none; }
   .filters button { padding-inline: 6px; }
   .shelf-title:lang(en) h2 { font-size: 1.57rem; }
-  .filters:lang(en) button { padding-inline: 2px; font-size: .75rem; }
+  .filters:lang(en) button { padding-inline: 2px; font-size: .81rem; }
   .filters:lang(en) { gap: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

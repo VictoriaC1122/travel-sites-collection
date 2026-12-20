@@ -27,10 +27,12 @@
     <meta name="twitter:description" content="翻閱 Victoria 的十本旅行手冊，從航班、住宿到每日路線與花費。" />
     <meta name="twitter:image" content="https://victoriac1122.github.io/travel-sites-collection/og-card.png" />
 
-    <link rel="stylesheet" href="./styles.css?v=20261219b" />
+    <link rel="preload" href="./fonts/eb-garamond/files/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/eb-garamond/files/eb-garamond-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./styles.css?v=garamond1" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" media="print" onload="this.media='all'"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&amp;family=Manrope:wght@500;600&amp;family=Noto+Serif+TC:wght@500&amp;display=swap" />
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500&amp;display=swap" />
 
     <script type="application/ld+json">
       {
@@ -128,7 +130,7 @@
     <div class="page-shell">
       <header id="top" tabindex="-1">
         <nav class="topbar wrap" aria-label="主要導覽">
-          <a class="brand" href="#top" lang="en"><svg aria-hidden="true"><use href="#book"/></svg> Victoria’s Travel Library</a>
+          <a class="brand" href="#top" lang="en"><svg aria-hidden="true"><use href="#book"/></svg><span><em>Victoria’s</em> Travel Library</span></a>
           <div class="tools" hidden>
             <button class="saved" type="button" aria-pressed="false">
               <svg aria-hidden="true"><use href="#ribbon"/></svg> <span data-en="Saved">我的收藏</span><span class="saved-count" hidden></span>
