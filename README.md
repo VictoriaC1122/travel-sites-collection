@@ -16,7 +16,7 @@ https://victoriac1122.github.io/travel-sites-collection/
 | 2026.06.13–06.21 | 峇里島 × 爪哇 | https://victoriac1122.github.io/bali-java-travel-2026/ |
 | 2026.06.29–07.12 | AIB 2026 曼徹斯特｜德英法之旅 | https://victoriac1122.github.io/uk-aib-2026-travel/ |
 | 2026.11.02–11.09、11.24–12.02 | 葡萄牙・西班牙 2026 | https://victoriac1122.github.io/iberia-travel-2026/victoria.html?lang=zh-TW |
-| 2027.04.08–04.25 | Sonic 美東行 2027 | https://victoriac1122.github.io/us-east-coast-2027/ |
+| 2027 | 私人旅行手冊 | https://victoriac1122.github.io/us-east-coast-2027/ |
 
 ## 新增一本手冊
 
